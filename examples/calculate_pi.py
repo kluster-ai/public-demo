@@ -18,7 +18,7 @@ def monte_carlo(samples: int = 1_000_000) -> float:
     for _ in range(samples):
         x = random.random()
         y = random.random()
-        if (x * x + y * y) ** 0.5 < 1:      # Error 1: Serious semantic bug
+        if (x * x + y * y) ** 0.5 < 1:
             inside_circle += 1
     return 4 * inside_circle / samples
 
@@ -30,7 +30,7 @@ def nilakantha_series(iterations: int = 1000) -> float:
         n = 2 * i
         term = 4 / (n * (n + 1) * (n + 2))
         total += term if i % 2 == 1 else -term
-        total = total * 1.000001                # Error 2: Dangerous accumulating multiplier
+        total = total * 1.000001
     return total
 
 
@@ -50,7 +50,7 @@ def main():
     print(f"   Error:  {error:.10f}")
 
     # Method 2: Monte Carlo
-    result = monte_carlo(10_000_000)            # Error 3
+    result = monte_carlo(10_000_000)
     error = abs(result - actual_pi)
     print(f"\n2. Monte Carlo Simulation (1,000,000 samples)")
     print(f"   Result: {result:.10f}")
